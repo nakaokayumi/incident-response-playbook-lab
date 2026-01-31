@@ -1,21 +1,30 @@
-# Incident Response Playbook Lab (Suspicious Login)
+# Investigation Notes (Triage)
 
-## Objective
-Demonstrate structured alert triage, evidence handling, and incident documentation for a suspicious login event.
+## 1. Alert Summary
+- Alert type: Suspicious login / unfamiliar IP
+- Affected user: yumi.n (simulated)
+- Source IP: 185.22.14.90 (Country=RU)
+- MFA status: Not enabled
 
-## Scenario
-A security alert was triggered for repeated login attempts to an employee account from an unfamiliar overseas IP address.
+## 2. Quick Validation Checks
+- Checked for repeated failures followed by success
+- Checked for password change attempts
+- Checked for post-login actions (mailbox access)
+- Checked for additional logins from normal location (SG)
 
-## Skills Demonstrated
-- Alert triage and validation
-- Log review and pattern spotting
-- Evidence handling mindset (integrity + documentation)
-- Clear reporting and next-step recommendations
+## 3. Key Observations
+- Multiple failed logins followed by a successful login from RU IP
+- Mailbox accessed from RU IP after success login
+- Legitimate login also occurred from SG shortly after
+- Risk: possible account compromise OR suspicious session reuse
 
-## Contents
-- evidence/logs/ — simulated logs used for analysis
-- report/Incident_Report.md — final incident report
-- docs/README.md — investigation notes and steps
+## 4. Containment Recommendations (Playbook)
+- Force password reset
+- Enable MFA
+- Revoke active sessions
+- Block suspicious IP temporarily (if applicable)
+- Review mailbox rules and forwarding settings
 
-## Disclaimer
-All data in this repository is simulated/sanitised for learning purposes.
+## 5. Evidence Handling Notes
+- Logs stored under evidence/logs/
+- Findings documented in report/Incident_Report.md
